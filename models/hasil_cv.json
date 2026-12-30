@@ -1,0 +1,36 @@
+{
+  "Logistic Regression": {
+    "f1_rata": 0.3119,
+    "f1_std": 0.026,
+    "f1_per_fold": [
+      0.2985,
+      0.3478,
+      0.3377,
+      0.2812,
+      0.2941
+    ]
+  },
+  "Random Forest": {
+    "f1_rata": 0.6231,
+    "f1_std": 0.0492,
+    "f1_per_fold": [
+      0.6818,
+      0.5641,
+      0.6818,
+      0.5952,
+      0.5926
+    ]
+  },
+  "HistGradientBoosting": {
+    "f1_rata": 0.7278,
+    "f1_std": 0.0397,
+    "f1_per_fold": [
+      0.7863,
+      0.6786,
+      0.6885,
+      0.7477,
+      0.7377
+    ]
+  },
+  "model_terpilih": "HistGradientBoosting"
+}

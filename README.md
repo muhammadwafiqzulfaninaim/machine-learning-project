@@ -15,8 +15,9 @@ predictive-maintenance/
 ├── app.py                     # entry point Streamlit + halaman Ruang Kontrol
 ├── pages/
 │   ├── detail_mesin.py        # halaman 2: Detail Mesin
-│   ├── analisis_data.py       # halaman 3: Analisis Data
-│   └── performa_model.py      # halaman 4: Performa Model
+│   ├── uji_model.py           # halaman 3: Uji Model
+│   ├── analisis_data.py       # halaman 4: Analisis Data
+│   └── performa_model.py      # halaman 5: Performa Model
 ├── src/
 │   ├── data.py                # unduh + validasi data asli UCI, siapkan DataFrame
 │   ├── train.py               # split, pipeline, CV, evaluasi akhir, simpan artifact
@@ -60,8 +61,8 @@ saat `python src/train.py` dan `data/ai4i2020.csv` belum ada.
 **Online (opsional):** di <https://share.streamlit.io>, buat app baru dari repo GitHub tersebut,
 branch `main`, file `app.py`, tanpa mengubah pengaturan lain.
 
-Halaman: **Ruang Kontrol** → **Detail Mesin** → **Analisis Data** → **Performa Model** (navigasi di sidebar).
-URL halaman: `/`, `/detail-mesin`, `/analisis-data`, `/performa-model`.
+Halaman: **Ruang Kontrol** → **Detail Mesin** → **Uji Model** → **Analisis Data** → **Performa Model** (navigasi di sidebar).
+URL halaman: `/`, `/detail-mesin`, `/uji-model`, `/analisis-data`, `/performa-model`.
 
 ## Data
 
@@ -103,16 +104,19 @@ Hasil saat ini (angka lengkap ada di `models/*.json` dan di halaman Performa Mod
 Model terpilih: **HistGradientBoosting**. Catatan: AUC Random Forest di data uji sedikit lebih tinggi,
 tetapi kriteria pemilihan yang disepakati adalah F1 5-fold CV di data latih.
 
-## Dashboard (4 halaman, bahasa Indonesia)
+## Dashboard (5 halaman, bahasa Indonesia)
 
 1. **Ruang Kontrol** (`app.py`) — kartu jumlah mesin **Aman / Waspada / Bahaya**, filter `Type`,
    dan tabel mesin terurut dari skor risiko tertinggi. Keterangan "data simulasi" tertulis di halaman.
 2. **Detail Mesin** — pilih mesin simulasi, lihat nilai sensor asli, **gauge skor risiko**, dan slider
    "Bagaimana jika" (5 sensor) yang menghitung ulang skor langsung memakai model joblib. Ada tombol
    "Kembalikan ke nilai asli".
-3. **Analisis Data** — proporsi kelas (donat), perbandingan sebaran sensor mesin normal vs gagal
+3. **Uji Model** — form input parameter sensor manual (`Type` + 5 sensor, rentang mengikuti min/max data),
+   tombol **Prediksi Status Mesin**, gauge skor risiko + status, dan ringkasan perbandingan model.
+   Input manual tidak punya status aktual karena bukan baris data uji.
+4. **Analisis Data** — proporsi kelas (donat), perbandingan sebaran sensor mesin normal vs gagal
    (boxplot 5 panel), matriks korelasi, dan temuan yang dihitung dari data.
-4. **Performa Model** — kartu model terpilih, tabel perbandingan (dari JSON), confusion matrix,
+5. **Performa Model** — kartu model terpilih, tabel perbandingan (dari JSON), confusion matrix,
    kurva ROC, dan permutation importance.
 
 ### Skor risiko dan ambang

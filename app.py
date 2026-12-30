@@ -2,7 +2,7 @@
 
 Jalankan:  streamlit run app.py
 Navigasi sidebar dibentuk oleh st.navigation dengan judul berbahasa Indonesia:
-Ruang Kontrol (halaman ini), Detail Mesin, Analisis Data, Performa Model.
+Ruang Kontrol (halaman ini), Detail Mesin, Uji Model, Analisis Data, Performa Model.
 """
 
 from __future__ import annotations
@@ -78,6 +78,7 @@ halaman = st.navigation(
     [
         st.Page(halaman_ruang_kontrol, title="Ruang Kontrol", default=True),
         st.Page("pages/detail_mesin.py", title="Detail Mesin", url_path="detail-mesin"),
+        st.Page("pages/uji_model.py", title="Uji Model", url_path="uji-model"),
         st.Page("pages/analisis_data.py", title="Analisis Data", url_path="analisis-data"),
         st.Page("pages/performa_model.py", title="Performa Model", url_path="performa-model"),
     ]

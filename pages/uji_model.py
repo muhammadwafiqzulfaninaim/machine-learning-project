@@ -144,7 +144,7 @@ with tempat_hasil.container():
         )
         st.markdown(
             f'<div class="baris-skor">Skor risiko <span class="tebal">{ui.fmt(skor, 3)}</span>'
-            f'<span class="panah">·</span>{ui.fmt_persen(skor, 1)}% peluang kelas gagal menurut model</div>',
+            f'<span class="panah">·</span>{ui.fmt_persen(skor, 2)}% peluang kelas gagal menurut model</div>',
             unsafe_allow_html=True,
         )
         st.caption(
